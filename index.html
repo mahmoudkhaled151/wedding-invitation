@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:url("https://th.bing.com/th/id/OIP.akXI4WfyMYbfAUCTv1UpDQHaEK?w=301&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3") center/cover no-repeat;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+z-index:0;
+}
+
+.envelope{
+width:320px;
+height:220px;
+background:#d62828;
+position:relative;
+z-index:2;
+border-radius:6px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #b71c1c;
+transform-origin:top;
+transition:.6s;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+width:280px;
+height:180px;
+background:white;
+top:20px;
+left:20px;
+border-radius:10px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+transform:translateY(40px);
+opacity:0;
+transition:.6s;
+}
+
+.envelope.open .letter{
+transform:translateY(-90px);
+opacity:1;
+}
+
+.open-btn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:black;
+color:white;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,.4);
+z-index:5;
+}
+
+.invitation{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+overflow:auto;
+display:none;
+}
+
+.hero{
+height:100vh;
+background:url("https://th.bing.com/th/id/OIP.akXI4WfyMYbfAUCTv1UpDQHaEK?w=301&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+color:black;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+backdrop-filter:blur(8px);
+background:rgba(255,255,255,.4);
+}
+
+.hero h1,.hero p{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:20px;
+margin-top:10px;
+}
+
+.gallery{
+padding:40px 20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+}
+
+.countdown{
+text-align:center;
+padding:40px;
+}
+
+.timer{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.timer div{
+background:#f7f7f7;
+padding:20px;
+border-radius:10px;
+min-width:90px;
+}
+
+.location{
+text-align:center;
+padding:40px;
+}
+
+.location button{
+background:black;
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.heart{
+position:fixed;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);opacity:1}
+to{transform:translateY(-800px);opacity:0}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="envelope" id="env">
+
+<div class="flap"></div>
+
+<div class="letter">
+<h2>💌 دعوة زفاف</h2>
+<p>أحمد & ليلى</p>
+</div>
+
+<button class="open-btn" id="openBtn" onclick="openInvite()">افتح</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c2b0b9d65.mp3">
+</audio>
+
+<div class="invitation" id="invite">
+
+<section class="hero">
+<h1>أحمد & ليلى</h1>
+<p>ندعوكم لحضور حفل زفافنا</p>
+<p>28 / 3 / 2026</p>
+</section>
+
+
+
+<section class="countdown">
+
+<h2>العد التنازلي للفرح</h2>
+
+<div class="timer">
+
+<div>
+<h3 id="days"></h3>
+<p>يوم</p>
+</div>
+
+<div>
+<h3 id="hours"></h3>
+<p>ساعة</p>
+</div>
+
+<div>
+<h3 id="minutes"></h3>
+<p>دقيقة</p>
+</div>
+
+<div>
+<h3 id="seconds"></h3>
+<p>ثانية</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="location">
+
+<h2>مكان الفرح</h2>
+
+<button onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=30.0644561,31.2894219')">
+فتح اللوكيشن
+</button>
+
+</section>
+
+</div>
+
+<script>
+
+function openInvite(){
+
+document.getElementById("env").classList.add("open")
+
+setTimeout(()=>{
+
+document.getElementById("env").style.display="none"
+document.getElementById("openBtn").style.display="none"
+
+document.getElementById("invite").style.display="block"
+
+document.getElementById("music").play()
+
+startHearts()
+
+},700)
+
+}
+
+var date=new Date("Mar 28, 2026 20:00:00").getTime()
+
+setInterval(()=>{
+
+var now=new Date().getTime()
+
+var diff=date-now
+
+document.getElementById("days").innerHTML=Math.floor(diff/(1000*60*60*24))
+document.getElementById("hours").innerHTML=Math.floor(diff%(1000*60*60*24)/(1000*60*60))
+document.getElementById("minutes").innerHTML=Math.floor(diff%(1000*60*60)/(1000*60))
+document.getElementById("seconds").innerHTML=Math.floor(diff%(1000*60)/1000)
+
+},1000)
+
+function startHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.fontSize=Math.random()*20+10+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),5000)
+
+},300)
+
+}
+
+</script>
+
+</body>
+</html>
